@@ -1,6 +1,7 @@
 name: Wheels
 
 on:
+  pull_request:
   push:
     tags:
     - '*'
@@ -24,7 +25,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: source-${{ github.ref_name }}
+          name: source-${{ github.head_ref || github.ref_name }}
           path: ./dist/*.tar.gz
 
   build_python3_wheels:
@@ -32,9 +33,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-24.04, windows-2025, macos-15, ubuntu-24.04-arm, windows-11-arm]
-
-    if: github.actor == 'Legrandin'
+        os: [ubuntu-24.04, windows-2025, ubuntu-24.04-arm, ubuntu-24.04-riscv, windows-11-arm]
 
     steps:
       - uses: actions/checkout@v7
@@ -77,6 +76,6 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: wheels-python3-${{ matrix.os }}-${{ github.ref_name }}
+          name: wheels-python3-${{ matrix.os }}-${{ github.head_ref || github.ref_name }}
           overwrite: true
           path: ./wheelhouse/*.whl
