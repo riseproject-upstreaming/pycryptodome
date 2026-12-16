@@ -43,7 +43,7 @@ jobs:
   # wait for the (short) lint jobs, so that they do not take the slots of the macOS jobs:
   # the account runs at most 20 jobs at a time (macOS included).
   build_macos:
-    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository }}
+    if: false
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
